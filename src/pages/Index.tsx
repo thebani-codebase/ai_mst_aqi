@@ -1,12 +1,33 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import HeroSection from "@/components/HeroSection";
+import CityCards from "@/components/CityCards";
+import TrendChart from "@/components/TrendChart";
+import PollutantBreakdown from "@/components/PollutantBreakdown";
+import AQIScale from "@/components/AQIScale";
+import AQIPredictor from "@/components/AQIPredictor";
+import { Wind } from "lucide-react";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <HeroSection />
+      <CityCards />
+      <TrendChart />
+      <PollutantBreakdown />
+      <AQIScale />
+      <AQIPredictor />
+
+      {/* Footer */}
+      <footer className="border-t border-border py-8 mt-16">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <Wind className="w-4 h-4 text-primary" />
+            <span className="text-sm">Punjab AQI Dashboard • Data: 2021–2023</span>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Built with hourly monitoring data from Patiala, Ludhiana & Bathinda
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
