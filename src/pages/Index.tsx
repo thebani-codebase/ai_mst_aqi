@@ -3,6 +3,7 @@ import CityCards from "@/components/CityCards";
 import TrendChart from "@/components/TrendChart";
 import PollutantBreakdown from "@/components/PollutantBreakdown";
 import AQIScale from "@/components/AQIScale";
+import MLModelShowcase from "@/components/MLModelShowcase";
 import AQIPredictor from "@/components/AQIPredictor";
 import { Wind } from "lucide-react";
 
@@ -14,6 +15,7 @@ const Index = () => {
       <TrendChart />
       <PollutantBreakdown />
       <AQIScale />
+      <MLModelShowcase />
       <AQIPredictor />
 
       {/* Footer */}
