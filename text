@@ -1,0 +1,772 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          🌟 SYSTEM OVERVIEW                                  │
+│                                                                              │
+│  Multi-Agent Reinforcement Learning System for AQI Forecasting              │
+│  • 3 Specialized Agents (Feature, Model, Intervention)                      │
+│  • Policy Gradient RL (PPO) for decision optimization                       │
+│  • Agentic workflow with collaborative communication                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    📊 PHASE 1: DATA INGESTION & PREPROCESSING               │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │  Base Dataset  │  │ Environmental  │  │   External     │
+         │                │  │   Features     │  │   Sources      │
+         │ • Punjab AQI   │  │ • Fire (FIRMS) │  │ • Weather API  │
+         │ • Pollutants   │  │ • Rain (IMD)   │  │ • Satellite    │
+         │ • Meteorology  │  │ • PBL (ERA5)   │  │ • Traffic data │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                    │                 │                 │
+                    └─────────────────┼─────────────────┘
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Data Harmonization     │
+                         │ • Merge hourly records   │
+                         │ • Handle missing values  │
+                         │ • Temporal alignment     │
+                         │ • City-wise segregation  │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              🧠 PHASE 2: MULTI-AGENT SYSTEM INITIALIZATION                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │  AGENT 1:      │  │  AGENT 2:      │  │  AGENT 3:      │
+         │  Feature       │  │  Model         │  │  Intervention  │
+         │  Engineer      │  │  Selector      │  │  Planner       │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                    │                 │                 │
+                    └─────────────────┼─────────────────┘
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Environment Setup      │
+                         │ • Shared Memory Pool     │
+                         │ • Communication Protocol │
+                         │ • Reward Function        │
+                         │ • State Space Definition │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              🔄 PHASE 3: AGENT 1 - FEATURE ENGINEERING (RL-DRIVEN)          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   State Observation      │
+                         │ • Current feature set    │
+                         │ • Model performance      │
+                         │ • Feature correlations   │
+                         │ • Computational budget   │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Policy Network (NN)    │
+                         │ Actor: Feature actions   │
+                         │ • SELECT: existing feat  │
+                         │ • CREATE: new combo      │
+                         │ • REMOVE: redundant      │
+                         │ • TRANSFORM: scaling     │
+                         │                          │
+                         │ Critic: Value estimate   │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │  Action 1:     │  │  Action 2:     │  │  Action 3:     │
+         │  Add lag       │  │  Create        │  │  Remove low-   │
+         │  features      │  │  interaction   │  │  importance    │
+         │  (6,12,24h)    │  │  Fire×Rain     │  │  features      │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                    │                 │                 │
+                    └─────────────────┼─────────────────┘
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Feature Set Update     │
+                         │ New: 42 → 48 features    │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              🎯 PHASE 4: AGENT 2 - MODEL ARCHITECTURE SELECTION             │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   State Observation      │
+                         │ • Feature set from A1    │
+                         │ • Data characteristics   │
+                         │ • Performance history    │
+                         │ • Resource constraints   │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Policy Network (NN)    │
+                         │ Actor: Architecture      │
+                         │ • CNN-LSTM layers        │
+                         │ • Attention mechanism    │
+                         │ • Hyperparameters        │
+                         │   - LSTM units: 64/128   │
+                         │   - Conv filters: 32/64  │
+                         │   - Learning rate        │
+                         │                          │
+                         │ Critic: Value estimate   │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │  CNN-LSTM      │  │  Transformer   │  │  Ensemble      │
+         │  (selected)    │  │  (evaluated)   │  │  (evaluated)   │
+         │                │  │                │  │                │
+         │ Conv1D(64,3)   │  │ 4-head attn    │  │ 3 models       │
+         │ → MaxPool      │  │ + Positional   │  │ weighted avg   │
+         │ → LSTM(128)    │  │ encoding       │  │                │
+         │ → LSTM(64)     │  │                │  │                │
+         │ → Dense(1)     │  │                │  │                │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                    │                 │                 │
+                    └─────────────────┼─────────────────┘
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Model Training         │
+                         │ • Train on 80% data      │
+                         │ • Validate on 10%        │
+                         │ • Test on 10%            │
+                         │ • Compute metrics        │
+                         │   - RMSE, MAE, R²        │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              🚨 PHASE 5: AGENT 3 - INTERVENTION PLANNING                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   State Observation      │
+                         │ • AQI forecast           │
+                         │ • Confidence level       │
+                         │ • Historical patterns    │
+                         │ • Current conditions     │
+                         │ • Policy constraints     │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Policy Network (NN)    │
+                         │ Actor: Intervention      │
+                         │ • ALERT: Issue warning   │
+                         │ • RESTRICT: Traffic ban  │
+                         │ • MONITOR: Track closely │
+                         │ • PREPARE: Pre-action    │
+                         │                          │
+                         │ Critic: Cost-benefit     │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │ Forecast:      │  │ Forecast:      │  │ Forecast:      │
+         │ AQI > 400      │  │ 200 < AQI <300 │  │ AQI < 100      │
+         │ (Severe)       │  │ (Poor)         │  │ (Good)         │
+         │                │  │                │  │                │
+         │ → RED ALERT    │  │ → YELLOW ALERT │  │ → NO ACTION    │
+         │ → Traffic ban  │  │ → Monitor      │  │ → Continue     │
+         │ → School close │  │ → Advisory     │  │                │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                    │                 │                 │
+                    └─────────────────┼─────────────────┘
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              💬 PHASE 6: INTER-AGENT COMMUNICATION & COORDINATION           │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Message Exchange       │
+                         │                          │
+                         │ A1 → A2:                 │
+                         │ "Feature set optimized   │
+                         │  48 features, top 10:    │
+                         │  Fire_Count, PM2.5_lag6" │
+                         │                          │
+                         │ A2 → A3:                 │
+                         │ "Model trained           │
+                         │  R²=0.96, RMSE=12.3      │
+                         │  Forecast: AQI=380 ±20"  │
+                         │                          │
+                         │ A3 → A1:                 │
+                         │ "Need better Fire pred   │
+                         │  Error in Oct-Nov high"  │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Collaborative Feedback │
+                         │ • A1 refines features    │
+                         │ • A2 adjusts weights     │
+                         │ • A3 updates thresholds  │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              🎁 PHASE 7: REWARD COMPUTATION & POLICY UPDATE (RL)            │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Global Reward Function │
+                         │                          │
+                         │ R = α·R_accuracy +       │
+                         │     β·R_efficiency +     │
+                         │     γ·R_intervention     │
+                         │                          │
+                         │ Where:                   │
+                         │ • R_accuracy = f(R²)     │
+                         │ • R_efficiency = -time   │
+                         │ • R_intervention = saved │
+                         │   lives/cost avoided     │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │  Agent 1       │  │  Agent 2       │  │  Agent 3       │
+         │  Reward        │  │  Reward        │  │  Reward        │
+         │                │  │                │  │                │
+         │ +15  (R² up)   │  │ +20  (RMSE ↓)  │  │ +30  (lives ↑) │
+         │ -5   (slow)    │  │ -10  (overfit) │  │ -15  (false +) │
+         │ +10  (novel)   │  │ +15  (stable)  │  │ +25  (timely)  │
+         │                │  │                │  │                │
+         │ Total: +20     │  │ Total: +25     │  │ Total: +40     │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                    │                 │                 │
+                    └─────────────────┼─────────────────┘
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   PPO Policy Update      │
+                         │                          │
+                         │ For each agent:          │
+                         │ 1. Collect trajectory    │
+                         │    (s,a,r,s') tuples     │
+                         │                          │
+                         │ 2. Compute advantage     │
+                         │    A(s,a) = Q - V        │
+                         │                          │
+                         │ 3. Update policy         │
+                         │    θ ← θ + ∇L_CLIP       │
+                         │                          │
+                         │ 4. Update value fn       │
+                         │    V(s) ← target         │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              🔁 PHASE 8: ITERATIVE IMPROVEMENT LOOP                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                    ┌─────────────────┴─────────────────┐
+                    │                                   │
+                    ▼                                   │
+         ┌────────────────────────┐                    │
+         │  Episode Complete?     │                    │
+         │  (1000 iterations)     │                    │
+         └────────────────────────┘                    │
+                    │                                   │
+              ┌─────┴─────┐                            │
+              │           │                            │
+             NO          YES                           │
+              │           │                            │
+              │           ▼                            │
+              │  ┌────────────────────────┐           │
+              │  │  Final Deployment      │           │
+              │  │  • Export best agents  │           │
+              │  │  • Freeze policies     │           │
+              │  │  • Production API      │           │
+              │  └────────────────────────┘           │
+              │                                        │
+              └────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              📱 PHASE 9: DEPLOYMENT & REAL-TIME INFERENCE                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Real-Time Data Stream  │
+                         │ • Sensor readings (live) │
+                         │ • Weather updates (API)  │
+                         │ • Fire alerts (FIRMS)    │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Agent 1: Process       │
+                         │   Extract features       │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Agent 2: Predict       │
+                         │   Run CNN-LSTM model     │
+                         │   Output: AQI forecast   │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Agent 3: Decide        │
+                         │   Intervention action    │
+                         │   Send alerts            │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │  Mobile App    │  │  Web Dashboard │  │  Govt Portal   │
+         │  Push notif    │  │  Live map      │  │  Policy recs   │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              🔄 PHASE 10: CONTINUOUS LEARNING & ADAPTATION                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Online Learning        │
+                         │ • New data arrives       │
+                         │ • Agents retrain         │
+                         │ • Policies adapt         │
+                         │ • Performance monitored  │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   Feedback Loop          │
+                         │ • Ground truth AQI       │
+                         │ • Intervention outcomes  │
+                         │ • Update reward function │
+                         │ • Re-optimize policies   │
+                         └──────────────────────────┘
+                                      │
+                                      └──────┐
+                                             │
+                                      [LOOP BACK TO PHASE 3]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│               🚨 PHASE 5 (EXPANDED): AGENT 3 - POLICY ENGINE                │
+│                                                                              │
+│  Input: AQI Forecast + Location + Season + Contributing Factors             │
+│  Output: Multi-level Policy Recommendations + Visualization                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   REAL-TIME INPUTS       │
+                         │                          │
+                         │ • Predicted AQI (24-72h) │
+                         │ • City/Zone coordinates  │
+                         │ • Top pollutant sources  │
+                         │   - Industrial (40%)     │
+                         │   - Stubble fire (30%)   │
+                         │   - Vehicular (20%)      │
+                         │   - Construction (10%)   │
+                         │ • Meteorology (PBL, rain)│
+                         │ • Population density     │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    📊 STEP 1: SPATIAL RISK MAPPING                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │  Industrial    │  │  Residential   │  │  Agricultural  │
+         │  Zones         │  │  Areas         │  │  Belt          │
+         │                │  │                │  │                │
+         │ Ludhiana East  │  │ Patiala City   │  │ Bathinda Rural │
+         │ AQI: 420       │  │ AQI: 280       │  │ AQI: 350       │
+         │ 🔴 CRITICAL    │  │ 🟠 HIGH        │  │ 🔴 CRITICAL    │
+         │                │  │                │  │                │
+         │ Sources:       │  │ Sources:       │  │ Sources:       │
+         │ • 12 factories │  │ • Traffic      │  │ • Stubble      │
+         │ • Coal power   │  │ • Households   │  │   burning      │
+         │ • Refineries   │  │ • Open waste   │  │ • Dust storms  │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                    │                 │                 │
+                    └─────────────────┼─────────────────┘
+                                      ▼
+                         ┌──────────────────────────┐
+                         │   LIVE HEAT MAP          │
+                         │   (Interactive Web UI)   │
+                         │                          │
+                         │  🗺️ Punjab Map with:    │
+                         │  • Color-coded zones     │
+                         │  • AQI numbers overlay   │
+                         │  • Hotspot markers       │
+                         │  • Wind direction arrows │
+                         │  • Sensor locations      │
+                         └──────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                 🏭 STEP 2: SOURCE-SPECIFIC INTERVENTIONS                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+         ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+         │  🏭 INDUSTRIAL │  │  🔥 STUBBLE    │  │  🚗 VEHICULAR  │
+         │  POLICY        │  │  BURNING       │  │  EMISSIONS     │
+         └────────────────┘  └────────────────┘  └────────────────┘
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+
+    ┌──────────────────────────────────────────────────────────────┐
+    │  🏭 INDUSTRIAL ZONE ACTIONS (AQI > 350)                      │
+    ├──────────────────────────────────────────────────────────────┤
+    │                                                              │
+    │  IMMEDIATE (0-6 hours):                                      │
+    │  ✓ Shutdown non-essential units                             │
+    │  ✓ Switch to cleaner fuel (PNG over coal)                   │
+    │  ✓ Water sprinklers on site                                 │
+    │  ✓ Cover raw material stockyards                            │
+    │                                                              │
+    │  SHORT-TERM (1-3 days):                                      │
+    │  ✓ Reduce production to 60%                                 │
+    │  ✓ Mandatory air filters check                              │
+    │  ✓ Ban diesel generators                                    │
+    │  ✓ Night shift only (better dispersion)                     │
+    │                                                              │
+    │  LONG-TERM (1 month+):                                       │
+    │  ✓ Install electrostatic precipitators                      │
+    │  ✓ Renewable energy transition (10% solar)                  │
+    │  ✓ Green belt (1 km radius, 10,000 trees)                   │
+    │  ✓ Real-time emission monitoring (CEMS)                     │
+    │                                                              │
+    │  📍 Target Areas:                                            │
+    │  • Ludhiana: Focal Point, Dhandari Kalan                   │
+    │  • Mandi Gobindgarh: Steel cluster                          │
+    │  • Jalandhar: Electroplating units                          │
+    └──────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────────────────────────────┐
+    │  🔥 STUBBLE BURNING POLICY (Oct-Nov, AQI > 300)             │
+    ├──────────────────────────────────────────────────────────────┤
+    │                                                              │
+    │  PREVENTION (2 weeks before):                                │
+    │  ✓ Subsidize Happy Seeder machines (₹10k/farmer)           │
+    │  ✓ Free in-situ decomposition spray                        │
+    │  ✓ Awareness camps in villages                             │
+    │  ✓ WhatsApp alerts to farmer groups                        │
+    │                                                              │
+    │  DETECTION (real-time):                                      │
+    │  ✓ NASA FIRMS satellite monitoring                          │
+    │  ✓ Drone surveillance (500m resolution)                     │
+    │  ✓ Auto-penalty via geo-tagging                            │
+    │  ✓ Fire count dashboard for officials                      │
+    │                                                              │
+    │  ENFORCEMENT:                                                │
+    │  ✓ ₹15,000 fine per incident (1-2 hectares)                │
+    │  ✓ ₹50,000 fine (>5 hectares)                              │
+    │  ✓ Block MSP payment if repeated                           │
+    │  ✓ Reward neighbors for reporting                          │
+    │                                                              │
+    │  ALTERNATIVES:                                               │
+    │  ✓ Stubble baling (₹1000/ton buyback)                      │
+    │  ✓ Bio-CNG plants (Bathinda, Sangrur)                      │
+    │  ✓ Mulching for soil health                                │
+    │                                                              │
+    │  📍 Hotspot Districts:                                       │
+    │  • Bathinda, Mansa, Sangrur, Patiala                       │
+    │  • 1.2M hectares paddy area                                │
+    └──────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────────────────────────────┐
+    │  🚗 VEHICULAR EMISSION POLICY (AQI > 250)                   │
+    ├──────────────────────────────────────────────────────────────┤
+    │                                                              │
+    │  TRAFFIC RESTRICTIONS:                                       │
+    │  ✓ Odd-Even rule (based on plate numbers)                   │
+    │  ✓ Ban diesel vehicles >10 years old                        │
+    │  ✓ No entry for trucks 6 AM - 10 PM                        │
+    │  ✓ Parking charges 4x in hotspots                          │
+    │                                                              │
+    │  PUBLIC TRANSPORT BOOST:                                     │
+    │  ✓ 50% discount on bus fares                                │
+    │  ✓ Free Metro (if applicable)                               │
+    │  ✓ Electric bus deployment (50 units)                       │
+    │  ✓ Dedicated cycle lanes                                    │
+    │                                                              │
+    │  INFRASTRUCTURE:                                             │
+    │  ✓ Vacuum cleaning of roads (dust control)                  │
+    │  ✓ Pave unpaved roads (priority: 100 km)                   │
+    │  ✓ Anti-smog guns at 20 locations                          │
+    │  ✓ Green corridors (plant 5,000 trees)                     │
+    │                                                              │
+    │  LONG-TERM:                                                  │
+    │  ✓ EV charging stations (every 5 km)                        │
+    │  ✓ Scrappage policy (₹50k incentive)                       │
+    │  ✓ BS-VI compliance checks                                  │
+    │                                                              │
+    │  📍 Focus Cities:                                            │
+    │  • Ludhiana, Amritsar, Jalandhar (high traffic)            │
+    └──────────────────────────────────────────────────────────────┘
+
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                 🌳 STEP 3: NATURE-BASED SOLUTIONS (NBS)                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+    ┌──────────────────────────────────────────────────────────────┐
+    │  🌳 URBAN GREENING POLICY                                    │
+    ├──────────────────────────────────────────────────────────────┤
+    │                                                              │
+    │  PLANTATION DRIVE:                                           │
+    │  Target: 10 million trees by 2027                           │
+    │  Priority species:                                           │
+    │  ✓ Neem, Peepal (PM2.5 absorbers)                           │
+    │  ✓ Ashoka, Arjun (dense canopy)                            │
+    │  ✓ Bamboo (fast-growing)                                    │
+    │                                                              │
+    │  DEPLOYMENT STRATEGY:                                        │
+    │  ✓ 1 km green belt around industrial zones                  │
+    │  ✓ Tree cover along highways (10 m width)                   │
+    │  ✓ School/college campuses (100 trees each)                 │
+    │  ✓ Rooftop gardens (urban buildings)                        │
+    │                                                              │
+    │  📊 IMPACT ESTIMATION:                                       │
+    │  • 1 tree absorbs ~10 kg PM2.5/year                         │
+    │  • 10M trees = 100,000 tons reduction                       │
+    │  • Expected AQI drop: 15-20 points                          │
+    │                                                              │
+    │  MONITORING:                                                 │
+    │  ✓ Geo-tagged plantation records                            │
+    │  ✓ Survival rate tracking (AI + drones)                     │
+    │  ✓ Community ownership (adopt-a-tree)                       │
+    │                                                              │
+    │  📍 LIVE MAP FEATURE:                                        │
+    │  Green markers show:                                         │
+    │  • Tree count per locality                                  │
+    │  • Coverage % (current vs target)                           │
+    │  • O₂ generation estimate                                   │
+    └──────────────────────────────────────────────────────────────┘
+
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              📱 STEP 4: LIVE DASHBOARD & PUBLIC ALERTS                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+    ┌──────────────────────────────────────────────────────────────┐
+    │  🖥️ WEB/MOBILE INTERFACE FEATURES                           │
+    ├──────────────────────────────────────────────────────────────┤
+    │                                                              │
+    │  1. LIVE AQI MAP:                                            │
+    │     • Punjab state map with color gradients                 │
+    │     • Click on zone → detailed breakdown                    │
+    │     • Animation: Wind dispersion model                      │
+    │                                                              │
+    │  2. POLLUTION SOURCES (PIE CHART):                           │
+    │     Zone: Ludhiana East                                     │
+    │     AQI: 420                                                │
+    │     ├─ Industrial: 40% 🏭                                   │
+    │     ├─ Vehicular: 25% 🚗                                    │
+    │     ├─ Stubble: 20% 🔥                                      │
+    │     ├─ Construction: 10% 🏗️                                 │
+    │     └─ Others: 5%                                           │
+    │                                                              │
+    │  3. POLICY STATUS (REAL-TIME):                               │
+    │     ✅ Odd-Even: Active (6 AM - 10 PM)                      │
+    │     ✅ Factories: 8/12 compliant                            │
+    │     ⚠️ Fire Count: 143 today (↑ vs yesterday)              │
+    │     🌳 Trees Planted: 2.4M / 10M (24%)                      │
+    │                                                              │
+    │  4. CITIZEN ACTIONS:                                         │
+    │     ✓ Report pollution: Upload photo + GPS                  │
+    │     ✓ Check nearest clean zone (for outdoor activity)       │
+    │     ✓ Health advisory (N95 mask, avoid jogging)            │
+    │     ✓ Track govt response time                              │
+    │                                                              │
+    │  5. FORECAST + RECOMMENDATIONS:                              │
+    │     📊 Next 48 hours:                                        │
+    │     Today:     AQI 420 → 🔴 Stay indoors                   │
+    │     Tomorrow:  AQI 350 → 🟠 Limit outdoor time             │
+    │     Day 3:     AQI 280 → 🟡 Moderate activity OK           │
+    │                                                              │
+    │     🎯 Why improving? Rain expected + factory shutdown     │
+    └──────────────────────────────────────────────────────────────┘
+
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│             🏛️ STEP 5: GOVERNMENT POLICY RECOMMENDATIONS                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+    ┌──────────────────────────────────────────────────────────────┐
+    │  📋 AUTO-GENERATED POLICY BRIEF                              │
+    │      (Sent to: Punjab Pollution Control Board)              │
+    ├──────────────────────────────────────────────────────────────┤
+    │                                                              │
+    │  TO: Chief Secretary, Punjab                                │
+    │  SUBJECT: Urgent Air Quality Action - Ludhiana District     │
+    │  DATE: Feb 09, 2026, 7:00 PM                                │
+    │                                                              │
+    │  ALERT LEVEL: 🔴 RED (AQI > 400)                            │
+    │                                                              │
+    │  CURRENT SITUATION:                                          │
+    │  • Ludhiana East: AQI 420 (Severe)                          │
+    │  • Primary cause: Industrial emissions (40%)                 │
+    │  • Affected population: 1.2 million                         │
+    │  • Hospital admissions: ↑35% (respiratory cases)            │
+    │                                                              │
+    │  IMMEDIATE ACTIONS REQUIRED (0-24h):                         │
+    │  1. Issue orders to shut 4 non-compliant factories          │
+    │     - Focal Point steel units (IDs: LDH-345, LDH-678)      │
+    │  2. Deploy anti-smog guns at 5 intersections                │
+    │  3. Implement odd-even from 6 AM tomorrow                   │
+    │  4. School closure advisory (grades 1-8)                    │
+    │                                                              │
+    │  SHORT-TERM (1-7 days):                                      │
+    │  1. Increase bus frequency by 30%                           │
+    │  2. Ban construction activities                             │
+    │  3. Intensify road dust control (water spraying)           │
+    │  4. Public advisory: Wear N95 masks                         │
+    │                                                              │
+    │  LONG-TERM RECOMMENDATIONS:                                  │
+    │  1. Accelerate green belt: Plant 50,000 trees/month         │
+    │  2. Upgrade 20 industrial units to BS-VI equivalent         │
+    │  3. Establish air quality monitoring network (50 sensors)   │
+    │  4. Launch "Clean Air Fund" (₹500 crore budget)            │
+    │                                                              │
+    │  EXPECTED OUTCOME:                                           │
+    │  • AQI reduction: 420 → 280 in 48 hours                    │
+    │  • Cost: ₹12 crore (vs ₹450 crore health impact)           │
+    │                                                              │
+    │  ATTACHMENT:                                                 │
+    │  • Live AQI map (link)                                      │
+    │  • Source apportionment study                               │
+    │  • Factory compliance report                                │
+    └──────────────────────────────────────────────────────────────┘
+
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                💡 STEP 6: AI-DRIVEN OPTIMIZATION                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+    ┌──────────────────────────────────────────────────────────────┐
+    │  AGENT 3 LEARNS:                                             │
+    │                                                              │
+    │  Historical Data Analysis:                                   │
+    │  "Traffic ban in Oct 2025 reduced AQI by only 5%            │
+    │   → Low impact, but stubble ban reduced by 25%              │
+    │   → Prioritize agricultural policy in Oct-Nov"              │
+    │                                                              │
+    │  Cost-Benefit Learning:                                      │
+    │  Policy          Cost      AQI Drop    ROI                  │
+    │  Factory ban     ₹8 Cr     -50 pts     6.2x                │
+    │  Odd-even        ₹2 Cr     -15 pts     7.5x                │
+    │  Tree planting   ₹5 Cr     -20 pts     4.0x (long-term)    │
+    │                                                              │
+    │  → Agent optimizes: Deploy odd-even first (max ROI)        │
+    │                                                              │
+    │  False Positive Reduction:                                   │
+    │  "Forecast AQI 310 but wind speed increased unexpectedly    │
+    │   → Actual AQI: 280 (avoided unnecessary alert)"           │
+    │  → Agent learns: Include wind forecast confidence          │
+    └──────────────────────────────────────────────────────────────┘
+
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│  🌐 PUNJAB AIR QUALITY LIVE MAP                 🔴 420 🟠 280 🟡 150 🟢 80 │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│         AMRITSAR 🟡                                            │
+│           180                                                   │
+│                     JALANDHAR 🟠                               │
+│                        265                                      │
+│                                                                 │
+│              LUDHIANA 🔴🏭🏭🏭                                  │
+│                 420                                             │
+│                                                                 │
+│      PATIALA 🟠                  BATHINDA 🔴🔥🔥🔥             │
+│        280                          350                         │
+│                                                                 │
+│              SANGRUR 🟠                                         │
+│                 295                                             │
+│                                                                 │
+│  LEGEND:                                                        │
+│  🏭 = Industrial zone    🔥 = Stubble fire detected            │
+│  🌳 = Green belt area    📍 = Air quality sensor              │
+│  ➡️ = Wind direction (NW, 12 km/h)                            │
+│                                                                 │
+│  CLICK ANY ZONE FOR DETAILS + POLICY STATUS                    │
+└─────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────┐
+│  INTERVENTION IMPACT ANALYSIS (Last 30 Days)         │
+├──────────────────────────────────────────────────────┤
+│                                                      │
+│  Policy                 Days  AQI Before  After  Δ   │
+│  ─────────────────────────────────────────────────  │
+│  Factory shutdown         3      420      310   -110│
+│  Odd-even scheme          7      310      285    -25│
+│  Stubble ban             15      385      280   -105│
+│  Tree plantation         30      300      285    -15│
+│  Rain (natural)           1      285      180   -105│
+│                                                      │
+│  ✅ Best Policy: Stubble enforcement + Factory ban  │
+│  ⚠️ Needs Improvement: Traffic restrictions        │
+└──────────────────────────────────────────────────────┘
